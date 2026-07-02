@@ -1,0 +1,160 @@
+{
+  "delivery": "rendimientopescado",
+  "generated": "2026-06-20",
+  "mvp_scope": {
+    "stories": ["US-01", "US-02", "US-03", "US-04", "US-05", "US-06", "US-10"],
+    "requirements": ["R-01", "R-02", "R-03", "R-04", "R-05", "R-09", "R-10", "R-11", "R-12"],
+    "excluded_phase2": ["US-07", "US-08", "US-09", "R-06", "R-07", "R-08"]
+  },
+  "open_questions_delivery": [
+    "¿Qué hardware específico soportará frío/humedad en recepción y línea (R-12)?",
+    "¿El supuesto de disciplina de registro de lomo por supervisores está validado operativamente?",
+    "¿Qué dispositivo usarán los supervisores en línea (tablet, PC de planta, estación fija)? — no hay evidencia en entrevistas; MVP asume pantalla usable en planta (R-12)."
+  ],
+  "epics": [
+    {
+      "id": "E-01",
+      "title": "Recepción digital confiable",
+      "value": "La recepción entrega totales exactos por turno/día y demuestra diferencias con proveedores; elimina estimados y planilla de papel.",
+      "priority": 1,
+      "origin": ["R-01", "R-02", "R-03", "R-12", "mvp:funcionalidades-minimas-1", "mvp:funcionalidades-minimas-2", "mvp:funcionalidades-minimas-6", "personas:R"]
+    },
+    {
+      "id": "E-02",
+      "title": "Visibilidad de rendimiento en tiempo real",
+      "value": "El jefe de producción conoce el ratio lomo/materia prima durante el turno y puede intervenir antes del cierre.",
+      "priority": 2,
+      "origin": ["R-04", "R-10", "R-11", "US-04", "mvp:funcionalidades-minimas-3", "mvp:metrica-exito", "personas:J"]
+    },
+    {
+      "id": "E-03",
+      "title": "Alertas proactivas",
+      "value": "El jefe recibe notificación visible cuando el rendimiento cae bajo umbral configurable, sin esperar al cierre de turno.",
+      "priority": 3,
+      "origin": ["R-05", "US-05", "mvp:funcionalidades-minimas-4", "mvp:metrica-exito", "personas:J"]
+    },
+    {
+      "id": "E-04",
+      "title": "Reporte consolidado para gerencia",
+      "value": "Gerencia recibe reporte por turno con kilos de materia prima, procesados y lomo obtenidos, basado en registros digitales.",
+      "priority": 4,
+      "origin": ["R-09", "US-06", "mvp:funcionalidades-minimas-5", "personas:Gerencia"]
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-01",
+      "epic": "E-01",
+      "as_a": "operador de recepción de materia prima",
+      "want": "registrar digitalmente el peso de cada caja al descargar el camión",
+      "so_that": "eliminar la planilla de papel y evitar pérdida o deterioro de los datos",
+      "acceptance_criteria": [
+        "Dado un camión en descarga, cuando ingreso el peso de una caja en el sistema, entonces el registro queda guardado con fecha, turno y número de caja sin depender de papel.",
+        "Dado que el entorno es húmedo y frío, cuando uso la pantalla de recepción, entonces puedo completar el registro con interfaz legible y usable en planta pesquera."
+      ],
+      "estimate": 5,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 1,
+      "origin": ["US-01", "R-01", "R-12"]
+    },
+    {
+      "id": "US-02",
+      "epic": "E-01",
+      "as_a": "operador de recepción de materia prima",
+      "want": "ver el total de kilos ingresados por día y por turno al cerrar la recepción",
+      "so_that": "dejar de entregar estimados al jefe de producción",
+      "acceptance_criteria": [
+        "Dado que he registrado todas las cajas de una recepción, cuando consulto el resumen del turno, entonces veo el total exacto en kilogramos, no un aproximado.",
+        "Dado un día con varias recepciones, cuando consulto el acumulado del día, entonces veo la suma de kilos de todas las recepciones registradas."
+      ],
+      "estimate": 3,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 2,
+      "origin": ["US-02", "R-02"]
+    },
+    {
+      "id": "US-03",
+      "epic": "E-01",
+      "as_a": "operador de recepción de materia prima",
+      "want": "registrar la diferencia entre el peso declarado por el proveedor y el peso medido internamente en cada recepción",
+      "so_that": "poder demostrar discrepancias con datos, no con suposiciones",
+      "acceptance_criteria": [
+        "Dado una recepción con peso declarado por el proveedor, cuando ingreso el total medido internamente, entonces el sistema calcula y muestra la diferencia en kilogramos.",
+        "Dado una recepción con diferencia registrada, cuando consulto el historial, entonces puedo recuperar el detalle por proveedor y fecha."
+      ],
+      "estimate": 3,
+      "dependencies": ["US-01"],
+      "open_questions": [],
+      "priority": 3,
+      "origin": ["US-03", "R-03"]
+    },
+    {
+      "id": "US-10",
+      "epic": "E-02",
+      "as_a": "supervisor de turno",
+      "want": "registrar digitalmente los kilos de lomo limpio producidos en línea durante el turno",
+      "so_that": "el jefe de producción pueda calcular el rendimiento en tiempo real sin esperar al cierre ni depender de la hoja Excel inconsistente",
+      "acceptance_criteria": [
+        "Dado un turno en curso, cuando el supervisor registra kilos de lomo limpio en el sistema, entonces el registro queda asociado al turno y fecha con unidad exclusiva en kilogramos (R-10).",
+        "Dado un registro de lomo en línea, cuando el jefe consulta el panel, entonces esos kilos están disponibles para el cálculo de rendimiento en menos de 60 segundos (R-11).",
+        "Dado el entorno de planta pesquera (frío/humedad), cuando uso la pantalla de registro en línea, entonces puedo completar el registro con interfaz legible y usable en planta (R-12).",
+        "Dado un turno en curso con varios avances de producción, cuando registro lomo en más de un momento del turno, entonces cada registro se acumula en el total del turno sin sobrescribir registros anteriores."
+      ],
+      "estimate": 5,
+      "dependencies": [],
+      "open_questions": [],
+      "priority": 4,
+      "origin": ["mvp:riesgos-supuestos", "US-04", "R-04", "R-10", "R-11", "personas:supervisores-de-turno"]
+    },
+    {
+      "id": "US-04",
+      "epic": "E-02",
+      "as_a": "jefe de producción",
+      "want": "consultar el rendimiento del turno (kilos de lomo limpio / kilos de materia prima) en tiempo real",
+      "so_that": "tomar decisiones sobre calidad, línea o corte antes del cierre de turno",
+      "acceptance_criteria": [
+        "Dado kilos de materia prima registrados en recepción y kilos de lomo reportados en línea, cuando consulto el panel de rendimiento, entonces veo el ratio actualizado en menos de 60 segundos desde el último registro.",
+        "Dado un turno en curso, cuando abro el panel, entonces todos los pesos se muestran únicamente en kilogramos, sin mezcla de unidades."
+      ],
+      "estimate": 5,
+      "dependencies": ["US-01", "US-10"],
+      "open_questions": [],
+      "priority": 5,
+      "origin": ["US-04", "R-04", "R-10", "R-11", "mvp:funcionalidades-minimas-3"]
+    },
+    {
+      "id": "US-05",
+      "epic": "E-03",
+      "as_a": "jefe de producción",
+      "want": "recibir una alerta cuando el rendimiento cae por debajo de un umbral configurable",
+      "so_that": "corregir calidad de pescado, línea o corte antes de que sea tarde",
+      "acceptance_criteria": [
+        "Dado un umbral de rendimiento configurado, cuando el ratio acumulado del turno cae por debajo de ese umbral, entonces recibo una notificación visible sin esperar al cierre de turno.",
+        "Dado que recibo la alerta, cuando reviso el panel, entonces veo el rendimiento acumulado y la hora del último registro que disparó la caída."
+      ],
+      "estimate": 3,
+      "dependencies": ["US-04"],
+      "open_questions": [],
+      "priority": 6,
+      "origin": ["US-05", "R-05", "mvp:funcionalidades-minimas-4", "mvp:metrica-exito"]
+    },
+    {
+      "id": "US-06",
+      "epic": "E-04",
+      "as_a": "jefe de producción",
+      "want": "generar un reporte de rendimiento por turno con kilos de materia prima, kilos procesados y kilos de lomo obtenidos",
+      "so_that": "presentar cifras exactas a gerencia",
+      "acceptance_criteria": [
+        "Dado un turno cerrado con registros completos, cuando genero el reporte, entonces incluye kilos ingresados, kilos de lomo y rendimiento porcentual en una sola vista.",
+        "Dado el reporte generado, cuando lo exporto, entonces los datos provienen de los registros digitales del turno, no de estimados manuales."
+      ],
+      "estimate": 3,
+      "dependencies": ["US-01", "US-10"],
+      "open_questions": [],
+      "priority": 7,
+      "origin": ["US-06", "R-09", "mvp:funcionalidades-minimas-5"]
+    }
+  ]
+}

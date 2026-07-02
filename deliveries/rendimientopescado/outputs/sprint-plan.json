@@ -1,0 +1,5 @@
+{
+  "sprint_goal": "Digitalizar la recepción completa y capturar materia prima y lomo por turno como base del cálculo de rendimiento",
+  "capacity": 20,
+  "stories": ["US-01", "US-02", "US-03", "US-10", "US-06"]
+}
